@@ -3,86 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeeHR - سامانه مدیریت منابع انسانی</title>
+    <title>BeeHR | سامانه هوشمند مدیریت سرمایه انسانی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #f59e0b;
             --primary-hover: #d97706;
             --dark: #0f172a;
-            --dark-light: #1e293b;
-            --text: #f8fafc;
+            --dark-card: #1e293b;
+            --text-light: #f8fafc;
             --text-muted: #94a3b8;
-            --bg: #0b0f19;
+            --accent: #38bdf8;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; direction: rtl; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        .navbar { background: var(--dark); padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; font-weight: 700; }
-        .logo strong { color: var(--primary); }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; }
-        .btn-primary { background: var(--primary); color: #000; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        .hero { padding: 70px 0; text-align: center; }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 15px; font-weight: 800; }
-        .hero h1 span { color: var(--primary); }
-        .hero p { color: var(--text-muted); max-width: 650px; margin: 0 auto 25px; }
-        .features { padding: 50px 0; background: var(--dark-light); }
-        .section-title { text-align: center; margin-bottom: 35px; font-size: 1.7rem; }
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .card { background: var(--dark); padding: 25px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); text-align: center; }
-        .card-icon { font-size: 2rem; margin-bottom: 12px; }
-        .card h3 { margin-bottom: 10px; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; }
-        .footer { padding: 25px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body {
+            background-color: var(--dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .hero {
+            padding: 80px 8% 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .hero h1 span {
+            color: var(--primary);
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+        .cta-btn {
+            background: var(--primary);
+            color: #000;
+            padding: 14px 34px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        .features {
+            padding: 60px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
     </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="container nav-container">
-            <div class="logo">🐝 Bee<strong>HR</strong></div>
-            <nav class="nav-links">
-                <a href="#features">امکانات</a>
-                <a href="#contact">ارتباط</a>
-            </nav>
-            <a href="#contact" class="btn-primary">دمو</a>
-        </div>
+    <header>
+        <a href="#" class="logo">🐝 BeeHR</a>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">نسخه اختصاصی</span>
     </header>
-    <section class="hero">
-        <div class="container">
-            <h1>سامانه هوشمند <span>مدیریت منابع انسانی</span></h1>
-            <p>پلتفرم جامع BeeHR برای ساختاردهی سازمانی، بهبود فرآیندها و ارزیابی عملکرد پرسنل.</p>
-            <a href="#contact" class="btn-primary">شروع همکاری</a>
-        </div>
-    </section>
-    <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title">ویژگی‌های BeeHR</h2>
-            <div class="grid-cards">
-                <div class="card">
-                    <div class="card-icon">📊</div>
-                    <h3>فرآیندها و چارت</h3>
-                    <p>تعریف ساختارهای سازمانی و رفع گلوگاه‌های بهره‌وری.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">👥</div>
-                    <h3>حفظ سرمایه انسانی</h3>
-                    <p>ارزیابی عملکرد و روش‌های نوین نگهداشت نیروی انسانی.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">⚡</div>
-                    <h3>هماهنگی تیمی</h3>
-                    <p>مدیریت تغییرات سازمانی و ارتباط موثر بین بخش‌ها.</p>
-                </div>
+
+    <main>
+        <section class="hero">
+            <div class="badge">🚀 راهکار نوین منابع انسانی</div>
+            <h1>سامانه هوشمند و یکپارچه <span>BeeHR</span></h1>
+            <p>مدیریت ساختار سازمانی، فرآیندهای پرسنلی، عارضه‌یابی و زمان‌سنجی خطوط کاری با رویکرد مهندسی صنایع و استانداردهای روز مدیریت منابع انسانی.</p>
+            <a href="mailto:info@beehr.ir" class="cta-btn">ارتباط با ما و دریافت دموی سامانه</a>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>بهینه‌سازی و زمان‌سنجی فرآیندها</h3>
+                <p>تحلیل دقیق گلوگاه‌ها، ارزیابی کارسنجی و زمان‌سنجی دقیق با تکنیک‌های پیشرفته مهندسی صنایع.</p>
             </div>
-        </div>
-    </section>
-    <footer id="contact" class="footer">
-        <div class="container">
-            <p>© ۱۴۰۴ BeeHR - تمامی حقوق محفوظ است.</p>
-        </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>ساختار و چارت سازمانی</h3>
+                <p>طراحی مدرن ساختارهای سازمانی، شفاف‌سازی جریان ارجاعات و تفکیک حرفه‌ای نقش‌ها و شرح وظایف.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>زیرساخت ابری و پایدار</h3>
+                <p>دسترسی فوق‌العاده سریع، امن و بدون وقفه روی دامنه ملی و هاستینگ بین‌المللی با پروتکل امن SSL.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 1403 BeeHR. تمامی حقوق برای مجموعه BeeHR محفوظ است.</p>
     </footer>
 </body>
 </html>
